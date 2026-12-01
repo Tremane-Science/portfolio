@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tremane's AI Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        void: '#0A0A0A',
+                        carbon: '#121212',
+                        surface: '#18181B',
+                        electric: '#FFD60A',
+                        electricHover: '#FACC15',
+                    },
+                    boxShadow: {
+                        'yellow-glow': '0 0 25px -5px rgba(255, 214, 10, 0.35)',
+                        'yellow-brutal': '6px 6px 0px 0px #FFD60A',
+                        'white-brutal': '4px 4px 0px 0px #FFFFFF',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle grid background & sleek scrollbar */
+        body {
+            background-color: #0A0A0A;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        .bg-tech-grid {
+            background-size: 44px 44px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 214, 10, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        }
+
+        .hero-radial {
+            background: radial-gradient(circle at 50% 0%, rgba(255, 214, 10, 0.14) 0%, rgba(10, 10, 10, 0) 65%);
+        }
+
+        /* Card hover transitions */
+        .project-card {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: #FFD60A;
+            box-shadow: 0 14px 34px -10px rgba(255, 214, 10, 0.28), 6px 6px 0px 0px #FFD60A;
+        }
+
+        .project-card:hover .card-artwork {
+            transform: scale(1.04);
+        }
+
+        .card-artwork {
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272A;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FFD60A;
+        }
+    </style>
+</head>
+<body class="bg-void bg-tech-grid min-h-screen flex flex-col selection:bg-electric selection:text-void">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-void/85 border-b border-white/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Emblem -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-lg bg-electric text-void font-display font-bold text-lg flex items-center justify-center shadow-white-brutal group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform">
+                    T.
+                </div>
+                <span class="font-display font-bold tracking-tight text-white text-lg">
+                    TREMANE<span class="text-electric">.AI</span>
+                </span>
+            </a>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-3">
+                <button onclick="openModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-carbon hover:bg-white/10 text-white border border-white/25 hover:border-electric text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+                    <i class="fa-solid fa-plus text-electric"></i>
+                    <span>Add Project</span>
+                </button>
+                <a href="#projects" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-electric hover:bg-electricHover text-void font-bold text-sm transition-all">
+                    <span>Explore Builds</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative hero-radial pt-16 pb-12 sm:pt-24 sm:pb-16 px-4 sm:px-6 lg:px-8 border-b border-white/10">
+        <!-- Decorative Corner Reticles -->
+        <div class="hidden md:block absolute top-8 left-8 w-6 h-6 border-t-2 border-l-2 border-electric/60"></div>
+        <div class="hidden md:block absolute top-8 right-8 w-6 h-6 border-t-2 border-r-2 border-electric/60"></div>
+
+        <div class="max-w-4xl mx-auto text-center">
+            <!-- Status Pill -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-carbon border border-electric/40 text-electric text-xs font-semibold uppercase tracking-widest mb-6">
+                <span class="w-2 h-2 rounded-full bg-electric animate-ping"></span>
+                <span>Intelligent Systems &amp; Creative Engineering</span>
+            </div>
+
+            <!-- Main Title -->
+            <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.08] mb-6">
+                Tremane's <span class="text-electric underline decoration-white/30 decoration-4 underline-offset-8">AI</span> Portfolio
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-base sm:text-xl text-zinc-300 max-w-2xl mx-auto leading-relaxed font-normal mb-10">
+                Curated suite of next-generation artificial intelligence tools, neural interfaces, and autonomous workflows engineered for speed, precision, and real-world impact.
+            </p>
+
+            <!-- Interactive Category Filter Bar -->
+            <div id="projects" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-2">
+                <button data-filter="All" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-electric text-void border border-electric shadow-yellow-glow cursor-pointer">
+                    All Projects
+                </button>
+                <button data-filter="Generative AI" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-carbon text-white border border-white/20 hover:border-electric hover:text-electric cursor-pointer">
+                    Generative AI
+                </button>
+                <button data-filter="Computer Vision" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-carbon text-white border border-white/20 hover:border-electric hover:text-electric cursor-pointer">
+                    Computer Vision
+                </button>
+                <button data-filter="Automation" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-carbon text-white border border-white/20 hover:border-electric hover:text-electric cursor-pointer">
+                    Automation
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Centered Portfolio Cards Section -->
+    <main class="flex-grow py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Metadata Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-4 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <span class="w-3 h-3 bg-electric inline-block rounded-xs"></span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-white tracking-tight">
+                        Featured AI Deployments
+                    </h2>
+                </div>
+                <p id="project-count" class="text-xs sm:text-sm font-mono text-zinc-400">
+                    SHOWING 6 LIVE SYSTEMS
+                </p>
+            </div>
+
+            <!-- Centered Grid of Project Cards -->
+            <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
+                <!-- Cards are dynamically injected by JavaScript -->
+            </div>
+
+            <!-- Empty State (if filter returns 0) -->
+            <div id="empty-state" class="hidden text-center py-20 bg-carbon border border-white/15 rounded-2xl">
+                <i class="fa-solid fa-microchip text-4xl text-electric mb-4"></i>
+                <h3 class="font-display text-xl font-bold text-white mb-2">No AI Models in This Category</h3>
+                <p class="text-zinc-400 text-sm mb-6">Add a new project card or switch back to view all deployments.</p>
+                <button onclick="resetFilter()" class="px-5 py-2.5 rounded-xl bg-electric text-void font-bold text-sm hover:bg-electricHover transition-colors cursor-pointer">
+                    View All Projects
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-carbon border-t border-white/15 py-10 px-4 sm:px-6 lg:px-8 mt-auto">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="text-center sm:text-left">
+                <p class="font-display font-bold text-white text-lg">
+                    Tremane's <span class="text-electric">AI</span> Portfolio
+                </p>
+                <p class="text-xs text-zinc-400 mt-1">
+                    Designed in High-Contrast Black, Electric Yellow &amp; Crisp White.
+                </p>
+            </div>
+
+            <!-- Social / Contact Links -->
+            <div class="flex items-center gap-3">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-10 h-10 rounded-xl bg-void border border-white/20 hover:border-electric hover:bg-electric hover:text-void text-white flex items-center justify-center transition-all">
+                    <i class="fa-brands fa-github text-lg"></i>
+                </a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-xl bg-void border border-white/20 hover:border-electric hover:bg-electric hover:text-void text-white flex items-center justify-center transition-all">
+                    <i class="fa-brands fa-linkedin-in text-lg"></i>
+                </a>
+                <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter" class="w-10 h-10 rounded-xl bg-void border border-white/20 hover:border-electric hover:bg-electric hover:text-void text-white flex items-center justify-center transition-all">
+                    <i class="fa-brands fa-x-twitter text-lg"></i>
+                </a>
+                <button onclick="copyContactEmail()" class="inline-flex items-center gap-2 px-4 h-10 rounded-xl bg-white text-void hover:bg-electric font-bold text-xs sm:text-sm transition-colors cursor-pointer">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>Contact Tremane</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Banner (Replaces alert) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center gap-3 px-5 py-3.5 rounded-xl bg-electric text-void font-bold text-sm shadow-white-brutal border-2 border-void">
+            <i class="fa-solid fa-bolt"></i>
+            <span id="toast-message">Action completed!</span>
+        </div>
+    </div>
+
+    <!-- Add / Edit Project Customizer Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-carbon border-2 border-electric rounded-2xl w-full max-w-lg p-6 sm:p-8 shadow-yellow-glow relative animate-[fadeIn_0.2s_ease-out]">
+            <div class="flex items-center justify-between mb-6 pb-3 border-b border-white/15">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-electric"></span>
+                    <h3 id="modal-title" class="font-display text-xl font-bold text-white">Add AI Project Card</h3>
+                </div>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-lg bg-void text-zinc-400 hover:text-white border border-white/15 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="project-form" class="space-y-4">
+                <input type="hidden" id="edit-id" value="">
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-electric mb-1.5">Project Name *</label>
+                    <input type="text" id="input-title" required placeholder="e.g., NeuralSynth Audio Engine" class="w-full px-4 py-2.5 rounded-xl bg-void border border-white/25 focus:border-electric focus:outline-none text-white text-sm">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-electric mb-1.5">Category *</label>
+                        <select id="input-category" class="w-full px-4 py-2.5 rounded-xl bg-void border border-white/25 focus:border-electric focus:outline-none text-white text-sm">
+                            <option value="Generative AI">Generative AI</option>
+                            <option value="Computer Vision">Computer Vision</option>
+                            <option value="Automation">Automation</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-electric mb-1.5">Visual Theme</label>
+                        <select id="input-art" class="w-full px-4 py-2.5 rounded-xl bg-void border border-white/25 focus:border-electric focus:outline-none text-white text-sm">
+                            <option value="neural">Neural Matrix</option>
+                            <option value="vision">Optic Scanner</option>
+                            <option value="waveform">Sonic Wave</option>
+                            <option value="cubes">Autonomous Grid</option>
+                            <option value="code">Prompt Terminal</option>
+                            <option value="radar">Quantum Radar</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-electric mb-1.5">Live Site URL *</label>
+                    <input type="url" id="input-url" required placeholder="https://your-ai-app.example.com" class="w-full px-4 py-2.5 rounded-xl bg-void border border-white/25 focus:border-electric focus:outline-none text-white text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-electric mb-1.5">Description *</label>
+                    <textarea id="input-desc" rows="3" required placeholder="Describe what your AI tool does and why it's awesome..." class="w-full px-4 py-2.5 rounded-xl bg-void border border-white/25 focus:border-electric focus:outline-none text-white text-sm resize-none"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-white/15">
+                    <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-void text-white border border-white/20 hover:border-white text-sm font-semibold cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-electric hover:bg-electricHover text-void font-bold text-sm shadow-white-brutal cursor-pointer">
+                        Save Card
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Custom Crisp Black, Yellow, and White SVG Artworks for reliable, sharp visual previews
+        const artworkTemplates = {
+            neural: `
+                <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="400" height="220" fill="#09090B"/>
+                    <g stroke="#27272A" stroke-width="1">
+                        <line x1="0" y1="55" x2="400" y2="55"/><line x1="0" y1="110" x2="400" y2="110"/><line x1="0" y1="165" x2="400" y2="165"/>
+                        <line x1="100" y1="0" x2="100" y2="220"/><line x1="200" y1="0" x2="200" y2="220"/><line x1="300" y1="0" x2="300" y2="220"/>
+                    </g>
+                    <g stroke="#FFD60A" stroke-width="2" opacity="0.85">
+                        <line x1="80" y1="60" x2="200" y2="110"/><line x1="80" y1="160" x2="200" y2="110"/>
+                        <line x1="200" y1="110" x2="320" y2="55"/><line x1="200" y1="110" x2="320" y2="165"/>
+                        <line x1="80" y1="60" x2="200" y2="45"/><line x1="200" y1="45" x2="320" y2="55"/>
+                        <line x1="80" y1="160" x2="200" y2="175"/><line x1="200" y1="175" x2="320" y2="165"/>
+                    </g>
+                    <circle cx="80" cy="60" r="9" fill="#FFFFFF"/><circle cx="80" cy="160" r="9" fill="#FFFFFF"/>
+                    <circle cx="200" cy="45" r="7" fill="#FFD60A"/><circle cx="200" cy="175" r="7" fill="#FFD60A"/>
+                    <circle cx="200" cy="110" r="18" fill="#FFD60A" stroke="#FFFFFF" stroke-width="3"/>
+                    <circle cx="320" cy="55" r="9" fill="#FFFFFF"/><circle cx="320" cy="165" r="9" fill="#FFFFFF"/>
+                </svg>`,
+            vision: `
+                <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="400" height="220" fill="#0B0B0E"/>
+                    <rect x="60" y="30" width="280" height="160" rx="14" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="10 6" opacity="0.5"/>
+                    <path d="M90 60 V45 H115 M310 60 V45 H285 M90 160 V175 H115 M310 160 V175 H285" fill="none" stroke="#FFD60A" stroke-width="4"/>
+                    <ellipse cx="200" cy="110" rx="85" ry="45" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+                    <circle cx="200" cy="110" r="28" fill="#FFD60A"/>
+                    <circle cx="200" cy="110" r="11" fill="#0A0A0A"/>
+                    <line x1="40" y1="110" x2="360" y2="110" stroke="#FFD60A" stroke-width="1.5" opacity="0.7"/>
+                </svg>`,
+            waveform: `
+                <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="400" height="220" fill="#09090B"/>
+                    <g fill="#FFD60A">
+                        <rect x="65" y="95" width="10" height="30" rx="5"/>
+                        <rect x="87" y="70" width="10" height="80" rx="5"/>
+                        <rect x="109" y="45" width="10" height="130" rx="5" fill="#FFFFFF"/>
+                        <rect x="131" y="80" width="10" height="60" rx="5"/>
+                        <rect x="153" y="35" width="10" height="150" rx="5"/>
+                        <rect x="175" y="60" width="10" height="100" rx="5" fill="#FFFFFF"/>
+                        <rect x="197" y="25" width="10" height="170" rx="5"/>
+                        <rect x="219" y="55" width="10" height="110" rx="5"/>
+                        <rect x="241" y="75" width="10" height="70" rx="5" fill="#FFFFFF"/>
+                        <rect x="263" y="40" width="10" height="140" rx="5"/>
+                        <rect x="285" y="70" width="10" height="80" rx="5"/>
+                        <rect x="307" y="90" width="10" height="40" rx="5" fill="#FFFFFF"/>
+                        <rect x="329" y="100" width="10" height="20" rx="5"/>
+                    </g>
+                </svg>`,
+            cubes: `
+                <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="400" height="220" fill="#0A0A0A"/>
+                    <polygon points="200,35 275,78 200,120 125,78" fill="#FFD60A"/>
+                    <polygon points="125,78 200,120 200,192 125,150" fill="#FFFFFF"/>
+                    <polygon points="275,78 200,120 200,192 275,150" fill="#27272A" stroke="#FFD60A" stroke-width="2"/>
+                    <circle cx="90" cy="55" r="6" fill="#FFD60A"/><circle cx="310" cy="165" r="6" fill="#FFFFFF"/>
+                </svg>`,
+            code: `
+                <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="400" height="220" fill="#09090B"/>
+                    <rect x="45" y="28" width="310" height="164" rx="12" fill="#141417" stroke="#FFFFFF" stroke-width="2"/>
+                    <circle cx="68" cy="48" r="5" fill="#FFD60A"/><circle cx="84" cy="48" r="5" fill="#FFFFFF"/><circle cx="100" cy="48" r="5" fill="#52525B"/>
+                    <rect x="68" y="75" width="120" height="10" rx="5" fill="#FFD60A"/>
+                    <rect x="68" y="98" width="220" height="10" rx="5" fill="#FFFFFF"/>
+                    <rect x="92" y="121" width="175" height="10" rx="5" fill="#71717A"/>
+                    <rect x="68" y="144" width="140" height="10" rx="5" fill="#FFD60A"/>
+                </svg>`,
+            radar: `
+                <svg viewBox="0 0 400 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="400" height="220" fill="#0A0A0A"/>
+                    <circle cx="200" cy="110" r="85" fill="none" stroke="#27272A" stroke-width="2"/>
+                    <circle cx="200" cy="110" r="58" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="6 6"/>
+                    <circle cx="200" cy="110" r="30" fill="none" stroke="#FFD60A" stroke-width="2"/>
+                    <path d="M200 110 L265 55 A85 85 0 0 1 285 110 Z" fill="#FFD60A" opacity="0.35"/>
+                    <circle cx="200" cy="110" r="7" fill="#FFD60A"/>
+                    <circle cx="248" cy="74" r="6" fill="#FFFFFF"/>
+                </svg>`
+        };
+
+        // Initial Portfolio Projects Data
+        let projects = [
+            {
+                id: '1',
+                title: 'AetherVision Studio',
+                category: 'Generative AI',
+                art: 'neural',
+                description: 'Real-time generative image synthesis and style-transfer studio powered by custom diffusion pipelines and sub-second prompt rendering.',
+                url: 'https://example.com/aethervision'
+            },
+            {
+                id: '2',
+                title: 'OpticPulse Inspector',
+                category: 'Computer Vision',
+                art: 'vision',
+                description: 'High-speed edge computer vision engine capable of multi-object spatial tracking, anomaly detection, and live telemetry overlays.',
+                url: 'https://example.com/opticpulse'
+            },
+            {
+                id: '3',
+                title: 'AutoFlow Agent Swarm',
+                category: 'Automation',
+                art: 'cubes',
+                description: 'Autonomous multi-agent orchestration platform that researches, writes, verifies, and deploys complex business workflows hands-free.',
+                url: 'https://example.com/autoflow'
+            },
+            {
+                id: '4',
+                title: 'VoxNeural Synth',
+                category: 'Generative AI',
+                art: 'waveform',
+                description: 'Ultra-low latency neural voice cloning and expressive speech synthesis API crafted for interactive assistants and creators.',
+                url: 'https://example.com/voxneural'
+            },
+            {
+                id: '5',
+                title: 'PromptForge IDE',
+                category: 'Automation',
+                art: 'code',
+                description: 'Developer workbench for version-controlling LLM prompts, benchmarking token latency, and running automated regression evals.',
+                url: 'https://example.com/promptforge'
+            },
+            {
+                id: '6',
+                title: 'Sentinel Threat Radar',
+                category: 'Computer Vision',
+                art: 'radar',
+                description: 'Predictive visual security and perimeter intelligence dashboard combining satellite imagery analysis with real-time alerting.',
+                url: 'https://example.com/sentinel-radar'
+            }
+        ];
+
+        let currentFilter = 'All';
+
+        // Render Portfolio Cards
+        function renderCards() {
+            const grid = document.getElementById('cards-grid');
+            const emptyState = document.getElementById('empty-state');
+            const countLabel = document.getElementById('project-count');
+
+            const filtered = currentFilter === 'All'
+                ? projects
+                : projects.filter(p => p.category === currentFilter);
+
+            countLabel.textContent = `SHOWING ${filtered.length} LIVE SYSTEM${filtered.length === 1 ? '' : 'S'}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(project => {
+                const svgArt = artworkTemplates[project.art] || artworkTemplates.neural;
+                return `
+                <article class="project-card w-full max-w-md bg-carbon border-2 border-white/20 rounded-2xl overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <!-- Card Image / Visual Preview -->
+                        <div class="relative h-48 w-full bg-void border-b border-white/15 overflow-hidden">
+                            <div class="card-artwork w-full h-full">
+                                ${svgArt}
+                            </div>
+                            <!-- Category Tag Badge -->
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-lg bg-void/90 border border-electric text-electric font-mono text-xs font-bold uppercase tracking-wider backdrop-blur-xs">
+                                ${escapeHTML(project.category)}
+                            </span>
+                            <!-- Quick Edit Button -->
+                            <button onclick="openEditModal('${project.id}')" title="Edit Card Link & Details" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-lg bg-void/90 hover:bg-electric text-white hover:text-void border border-white/25 hover:border-electric flex items-center justify-center transition-colors cursor-pointer">
+                                <i class="fa-solid fa-pen text-xs"></i>
+                            </button>
+                        </div>
+
+                        <!-- Card Body Content -->
+                        <div class="p-6">
+                            <h3 class="font-display text-2xl font-bold text-white group-hover:text-electric transition-colors mb-2.5">
+                                ${escapeHTML(project.title)}
+                            </h3>
+                            <p class="text-zinc-300 text-sm leading-relaxed">
+                                ${escapeHTML(project.description)}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Action Link Footer -->
+                    <div class="px-6 pb-6 pt-2">
+                        <a href="${escapeHTML(project.url)}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-between px-5 py-3 rounded-xl bg-electric hover:bg-white text-void font-display font-bold text-sm tracking-wide transition-all shadow-white-brutal">
+                            <span>Launch Site</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        // Escape HTML helper to keep user inputs safe
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // Filter Button Handling
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentFilter = btn.getAttribute('data-filter');
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-electric', 'text-void', 'border-electric', 'shadow-yellow-glow', 'font-bold');
+                    b.classList.add('bg-carbon', 'text-white', 'border-white/20', 'font-semibold');
+                });
+                btn.classList.remove('bg-carbon', 'text-white', 'border-white/20', 'font-semibold');
+                btn.classList.add('bg-electric', 'text-void', 'border-electric', 'shadow-yellow-glow', 'font-bold');
+                renderCards();
+            });
+        });
+
+        function resetFilter() {
+            const allBtn = document.querySelector('.filter-btn[data-filter="All"]');
+            if (allBtn) allBtn.click();
+        }
+
+        // Modal Controls (Add / Edit Card)
+        const modal = document.getElementById('project-modal');
+        const form = document.getElementById('project-form');
+
+        function openModal() {
+            document.getElementById('modal-title').textContent = 'Add AI Project Card';
+            document.getElementById('edit-id').value = '';
+            form.reset();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openEditModal(id) {
+            const proj = projects.find(p => p.id === id);
+            if (!proj) return;
+            document.getElementById('modal-title').textContent = 'Edit AI Project Card';
+            document.getElementById('edit-id').value = proj.id;
+            document.getElementById('input-title').value = proj.title;
+            document.getElementById('input-category').value = proj.category;
+            document.getElementById('input-art').value = proj.art;
+            document.getElementById('input-url').value = proj.url;
+            document.getElementById('input-desc').value = proj.description;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modal on backdrop click
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // Handle Add / Edit Submission
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const editId = document.getElementById('edit-id').value;
+            const newCardData = {
+                id: editId || String(Date.now()),
+                title: document.getElementById('input-title').value.trim(),
+                category: document.getElementById('input-category').value,
+                art: document.getElementById('input-art').value,
+                url: document.getElementById('input-url').value.trim(),
+                description: document.getElementById('input-desc').value.trim()
+            };
+
+            if (editId) {
+                const idx = projects.findIndex(p => p.id === editId);
+                if (idx !== -1) projects[idx] = newCardData;
+                showToast('Project card updated!');
+            } else {
+                projects.unshift(newCardData);
+                showToast('New AI project added to portfolio!');
+            }
+
+            closeModal();
+            renderCards();
+        });
+
+        // Copy Contact Email using safe execCommand fallback
+        function copyContactEmail() {
+            const tempInput = document.createElement('input');
+            tempInput.value = 'tremane@ai-portfolio.dev';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Copied tremane@ai-portfolio.dev to clipboard!');
+            } catch (err) {
+                showToast('Contact: tremane@ai-portfolio.dev');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Toast Feedback Helper
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // Initialize Page
+        renderCards();
+    </script>
+</body>
+</html>
